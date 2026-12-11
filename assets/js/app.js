@@ -12,7 +12,7 @@ const translations = {
     focusAndroid:"التطبيقات والأدوات",focusAndroidText:"منتجات رقمية عملية تراعي الأداء وسهولة الوصول.",
     projectsEyebrow:"مختارات من العمل",projectsTitle:"مشاريع وأفكار قيد التطوير.",projectsNote:"نماذج من مساحة العمل الرقمية",
     contactEyebrow:"لنبدأ محادثة",contactTitle:"لديك فكرة؟<br><span>دعنا نطوّرها.</span>",contactText:"للتعاون أو تبادل الأفكار حول مشروع رقمي، يمكنك التواصل عبر القنوات التي ستُضاف هنا.",
-    contactButton:"راسلني",rights:"جميع الحقوق محفوظة.",backTop:"العودة للأعلى ↑",projectStatus:"قيد التطوير"
+    contactButton:"تابعني على GitHub",privacyLink:"الخصوصية",rights:"جميع الحقوق محفوظة.",backTop:"العودة للأعلى ↑",projectStatus:"قيد التطوير"
   },
   en: {
     skip:"Skip to content",navAbout:"About",navFocus:"Focus",navProjects:"Projects",navContact:"Contact",sayHello:"Say hello",
@@ -27,7 +27,7 @@ const translations = {
     focusAndroid:"Apps & utilities",focusAndroidText:"Practical digital products built with performance and access in mind.",
     projectsEyebrow:"Selected work",projectsTitle:"Projects and ideas in progress.",projectsNote:"A snapshot of my digital workspace",
     contactEyebrow:"Start a conversation",contactTitle:"Have an idea?<br><span>Let's build it.</span>",contactText:"For collaboration or exchanging ideas about a digital project, reach out through the channels that will be added here.",
-    contactButton:"Get in touch",rights:"All rights reserved.",backTop:"Back to top ↑",projectStatus:"IN PROGRESS"
+    contactButton:"Find me on GitHub",privacyLink:"Privacy",rights:"All rights reserved.",backTop:"Back to top ↑",projectStatus:"IN PROGRESS"
   }
 };
 
@@ -66,6 +66,7 @@ function setLanguage(next) {
     if (translations[next][key]) element.innerHTML = translations[next][key];
   });
   languageToggle.textContent = next === "ar" ? "EN" : "ع";
+  languageToggle.setAttribute("aria-label", next === "ar" ? "Switch to English" : "التبديل إلى العربية");
   localStorage.setItem("ma-language", next);
   renderProjects();
 }
@@ -75,11 +76,12 @@ themeToggle?.addEventListener("click", () => {
   const light = document.body.classList.toggle("light");
   localStorage.setItem("ma-theme", light ? "light" : "dark");
   themeToggle.textContent = light ? "☼" : "◐";
+  themeToggle.setAttribute("aria-pressed", String(light));
 });
 
 if (localStorage.getItem("ma-theme") === "light") {
   document.body.classList.add("light");
-  if (themeToggle) themeToggle.textContent = "☼";
+  if (themeToggle) { themeToggle.textContent = "☼"; themeToggle.setAttribute("aria-pressed", "true"); }
 }
 document.querySelector("#year").textContent = new Date().getFullYear();
 setLanguage(language);
