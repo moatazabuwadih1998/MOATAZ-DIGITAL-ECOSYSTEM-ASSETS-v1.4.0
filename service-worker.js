@@ -2,6 +2,7 @@ const CACHE_NAME = "moataz-portfolio-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./privacy.html",
   "./assets/css/styles.css",
   "./assets/js/app.js",
   "./manifest.webmanifest",
